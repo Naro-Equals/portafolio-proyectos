@@ -112,3 +112,57 @@ if(typeof document!=='undefined'&&typeof fetch==='function'){
 }
 if(typeof globalThis!=='undefined')globalThis.__neraluDescargas={parseTag:parseTag,groupReleases:groupReleases,validUrl:validUrl,fmtSize:fmtSize,validOta:validOta,OTA:OTA};
 })();
+
+/* ===== Efectos 3D Mundo Neralu: parallax, tilt y reveal (vanilla) ===== */
+(function(){
+'use strict';
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cards=document.querySelectorAll('.tilt');
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},
+    {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+if(reduce)return;
+var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine){
+  cards.forEach(function(card){
+    var raf=0;
+    card.addEventListener('pointermove',function(ev){
+      if(raf)return;
+      raf=requestAnimationFrame(function(){
+        raf=0;
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+        card.style.setProperty('--mx',(x*100)+'%');
+        card.style.setProperty('--my',(y*100)+'%');
+        card.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*12)+'deg) translateY(-6px)';
+      });
+    });
+    card.addEventListener('pointerleave',function(){card.style.transform='';});
+  });
+  var hero=document.querySelector('.hero'),scene=document.querySelector('.scene'),hraf=0;
+  if(hero&&scene){
+    hero.addEventListener('pointermove',function(ev){
+      if(hraf)return;
+      hraf=requestAnimationFrame(function(){
+        hraf=0;
+        var x=ev.clientX/window.innerWidth-.5,y=ev.clientY/window.innerHeight-.5;
+        scene.style.transform='translateY(-50%) rotateY('+(x*22)+'deg) rotateX('+(-y*16)+'deg)';
+      });
+    });
+  }
+}
+var ticking=false;
+window.addEventListener('scroll',function(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var s=document.querySelector('.scene');
+    if(s)s.style.translate='0 '+(window.scrollY*.14)+'px';
+  });
+},{passive:true});
+})();

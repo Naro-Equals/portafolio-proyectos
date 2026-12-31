@@ -35,7 +35,7 @@ function groupReleases(list){
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
 function fillDownload(box,info){
   box.textContent='';
-  var a=el('a','btn-download','Descargar APK · v'+info.version);
+  var a=el('a','btn-download','Bajar el APK oficial · v'+info.version);
   a.href=info.apk.browser_download_url;a.rel='noopener noreferrer';
   box.appendChild(a);
   var meta=fmtSize(info.apk.size);
@@ -59,7 +59,7 @@ function newCard(info){
   phone.appendChild(el('span','phone-bar'));phone.appendChild(el('span','phone-bar short'));
   card.appendChild(phone);
   card.appendChild(el('h3','',info.name));
-  card.appendChild(el('p','','Nueva app Android Mundo Neralu. Descarga el APK oficial y pruébala; su descripción completa llegará pronto al catálogo.'));
+  card.appendChild(el('p','','Una estrella nueva en la constelación Neralu. Baja el APK oficial y pruébala; su historia completa llegará pronto al catálogo.'));
   var badges=el('p','badges');
   ['Android','APK ofuscado R8','SHA-256'].forEach(function(b){badges.appendChild(el('span','',b));});
   card.appendChild(badges);
@@ -106,7 +106,7 @@ function applyOta(slug,data){
   if(!card)return false;
   var box=card.querySelector('[data-download]');if(!box)return false;
   box.textContent='';
-  var a=el('a','btn-download','Descargar APK'+(info.version?' · v'+info.version:''));
+  var a=el('a','btn-download','Bajar el APK oficial'+(info.version?' · v'+info.version:''));
   a.href=info.url;a.rel='noopener noreferrer';box.appendChild(a);
   return true;
 }

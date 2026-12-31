@@ -18,3 +18,10 @@ Sitio estático pensado para GitHub Pages: sin servidor, sin base de datos, sin 
 4. Nunca subas tokens, contraseñas ni archivos `.env` (ya están en `.gitignore`).
 
 Nota: GitHub Pages no permite configurar encabezados HTTP personalizados, por eso la CSP va en una etiqueta meta de cada página.
+
+## Sello Neralu y canal oficial
+
+Huella de autoría: `MN-PORTAFOLIO-2026-65aa10f9` (en comentarios/metadatos de `index.html`).
+Canal oficial único: https://naro-equals.github.io/portafolio-proyectos/ y
+https://github.com/Naro-Equals/portafolio-proyectos — cualquier copia en otro
+dominio/cuenta es un clon no autorizado; no descargues nada de ahí.

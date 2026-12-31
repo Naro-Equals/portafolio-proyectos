@@ -19,8 +19,11 @@ Doce proyectos web básicos hechos con HTML, CSS y JavaScript, reunidos en una s
 
 ## Ver en línea
 
-Activa GitHub Pages en **Settings → Pages → Deploy from a branch → main / (root)**.
+Web oficial: https://naro-equals.github.io/portafolio-proyectos/
+(GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**).
 
 ## Seguridad
 
 Consulta [SECURITY.md](./SECURITY.md): CSP restrictiva, sin `eval`, sin recursos externos y pasos para publicar en GitHub Pages con HTTPS.
+
+© 2026 Abraham García / Mundo Neralu — Todos los derechos reservados (ver `LICENSE`).

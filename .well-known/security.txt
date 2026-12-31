@@ -1,0 +1,5 @@
+Contact: https://github.com/Naro-Equals/portafolio-proyectos/issues
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://naro-equals.github.io/portafolio-proyectos/.well-known/security.txt
+Policy: https://github.com/Naro-Equals/portafolio-proyectos/blob/main/SECURITY.md

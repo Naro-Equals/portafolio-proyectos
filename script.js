@@ -74,5 +74,41 @@ if(typeof document!=='undefined'&&document.getElementById('apps-grid')&&typeof f
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(apply).catch(function(){/* queda el enlace de respaldo */});
 }
-if(typeof globalThis!=='undefined')globalThis.__neraluDescargas={parseTag:parseTag,groupReleases:groupReleases,validUrl:validUrl,fmtSize:fmtSize};
+
+/* Launchers: versión y enlace se actualizan solos desde su manifiesto OTA.
+   Solo se acepta apkUrl con el prefijo oficial exacto de cada app. */
+var OTA={
+ 'neralu-tv':{manifest:'https://naro-equals.github.io/neralu-tv-web/version.json',
+   prefix:'https://naro-equals.github.io/neralu-tv-web/downloads/'},
+ 'neralu-l':{manifest:'https://naro-equals.github.io/neralu-l-web/version.json',
+   prefix:'https://naro-equals.github.io/neralu-l-web/downloads/'}
+};
+function validOta(cfg,data){
+  if(!cfg||!data||typeof data!=='object')return null;
+  var url=data.apkUrl||data.latestApkUrl;
+  if(typeof url!=='string'||url.indexOf(cfg.prefix)!==0)return null;
+  if(!/\.apk$/i.test(url)||/[\s"'<>]/.test(url))return null;
+  var v=String(data.versionName||'');
+  if(!/^\d[\w.]*$/.test(v))v='';
+  return {url:url,version:v};
+}
+function applyOta(slug,data){
+  var info=validOta(OTA[slug],data);if(!info)return false;
+  var card=document.querySelector("[data-ota='"+slug+"']");
+  if(!card)return false;
+  var box=card.querySelector('[data-download]');if(!box)return false;
+  box.textContent='';
+  var a=el('a','btn-download','Descargar APK'+(info.version?' · v'+info.version:''));
+  a.href=info.url;a.rel='noopener noreferrer';box.appendChild(a);
+  return true;
+}
+if(typeof document!=='undefined'&&typeof fetch==='function'){
+  Object.keys(OTA).forEach(function(slug){
+    fetch(OTA[slug].manifest,{cache:'no-cache'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){applyOta(slug,d);})
+      .catch(function(){/* queda el enlace fijo de respaldo */});
+  });
+}
+if(typeof globalThis!=='undefined')globalThis.__neraluDescargas={parseTag:parseTag,groupReleases:groupReleases,validUrl:validUrl,fmtSize:fmtSize,validOta:validOta,OTA:OTA};
 })();

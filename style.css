@@ -317,3 +317,83 @@ body.menu-lock{overflow:hidden}
  .g-tile{clip-path:none;opacity:1;transform:none;transition:none}
  .g-tile:nth-child(n){translate:none}
  .l-row,.l-name,.l-arrow{transition:none}.l-preview{display:none}}
+
+/* ===== Tarjetas de apps tipo perfil (patrón propio): visual a sangre que se
+   funde con el cuerpo, insignia verificada, stats y botón pill ===== */
+.apps-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.app-card{--g1:var(--accent);--g2:var(--accent2,#a855f7);padding:0 26px 26px;overflow:hidden;
+ border-radius:38px;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);
+ background:var(--card);box-shadow:0 30px 70px #0006,inset 0 1px 0 #ffffff55}
+.app-card[data-app=wallsync]{--g1:#22d3ee;--g2:#2563eb}
+.app-card[data-app=furia-arcana]{--g1:#fb923c;--g2:#dc2626}
+.app-card[data-app=neralu-display-care]{--g1:#34d399;--g2:#0d9488}
+.app-card[data-app=neralu-audio-care]{--g1:#c084fc;--g2:#db2777}
+.app-card[data-app=neralu-lingua]{--g1:#818cf8;--g2:#0891b2}
+.app-card[data-app=neralu-tv]{--g1:#60a5fa;--g2:#7c3aed}
+.app-card[data-app=neralu-l]{--g1:#a3e635;--g2:#059669}
+.app-card .phone{width:auto;height:320px;margin:0 -26px;border:0;border-radius:0;transform:none;animation:none;
+ box-shadow:none;padding:44px 20px 0;justify-content:flex-start;
+ background:radial-gradient(90% 70% at 50% 0%,#ffffff59,transparent 55%),
+  linear-gradient(160deg,var(--g1),var(--g2) 72%,var(--accent))}
+.app-card .phone::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--card) 88%)}
+.app-card:hover .phone{transform:none}
+.app-card .phone-notch,.app-card .phone-bar{display:none}
+.app-card .phone-icon{width:132px;height:132px;margin-top:6px;border-radius:30%;
+ box-shadow:0 34px 64px #0008,inset 0 1px 0 #fff9}
+.app-card .phone-name{position:relative;z-index:1;margin-top:18px;font-size:13px;letter-spacing:.22em;
+ text-transform:uppercase;color:#fff;text-shadow:0 2px 14px #0009}
+.app-card h3{position:relative;z-index:1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+ margin:-30px 0 6px;font-size:27px;letter-spacing:-.03em;line-height:1.05}
+.apps-grid .app-card h3::before{font-size:.5em}
+.app-card .title-icon{display:none}
+.verified{display:inline-grid;place-items:center;width:25px;height:25px;flex:none}
+.verified svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 10px #16a34a66)}
+.verified .v-seal{fill:#22c55e}
+.verified .v-check{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.app-card>p{margin:0 0 8px;font-size:15.5px}
+.app-card .features{font-size:13.5px;margin-bottom:14px}
+.app-card .badges{margin:0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--text) 13%,transparent);gap:16px}
+.app-card .badges span{border:0;padding:0;border-radius:0;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.app-card .badges span::before{content:"◆ ";color:var(--g1);font-size:9px;vertical-align:2px}
+.app-card .svg-dl{margin:10px 0 0}
+.app-card .download{margin-top:14px;justify-content:flex-end}
+.app-card .btn-download,.glass-btn{border-radius:999px;padding:13px 24px;font-size:15px;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--g1,var(--accent)) 78%,#fff),var(--g2,var(--accent)));
+ color:#fff;border:1px solid #ffffff88;box-shadow:inset 0 1px 0 #fffc,0 16px 34px #0006}
+.app-card .soon{margin-right:auto}
+/* Carrusel: mismo patrón perfil sobre cristal */
+.glass-card{--g1:var(--accent);--g2:var(--accent2,#a855f7);padding:0 26px 26px;border-radius:42px}
+.glass-card[data-carousel=wallsync]{--g1:#22d3ee;--g2:#2563eb}
+.glass-card[data-carousel=furia-arcana]{--g1:#fb923c;--g2:#dc2626}
+.glass-card[data-carousel=neralu-display-care]{--g1:#34d399;--g2:#0d9488}
+.glass-card[data-carousel=neralu-audio-care]{--g1:#c084fc;--g2:#db2777}
+.glass-card[data-carousel=neralu-lingua]{--g1:#818cf8;--g2:#0891b2}
+.glass-card[data-carousel=neralu-tv]{--g1:#60a5fa;--g2:#7c3aed}
+.glass-card[data-carousel=neralu-l]{--g1:#a3e635;--g2:#059669}
+.glass-icon{width:calc(100% + 52px);height:300px;margin:0 -26px;max-width:none;border-radius:0;
+ object-fit:contain;padding:46px 76px 64px;box-sizing:border-box;
+ background:radial-gradient(90% 70% at 50% 0%,#ffffff59,transparent 55%),
+  linear-gradient(160deg,var(--g1),var(--g2) 75%,var(--accent));
+ -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);
+ mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+.glass-num{z-index:2;color:#fff;text-shadow:0 2px 12px #0009}
+.glass-card h3{position:relative;z-index:1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:-34px 0 8px}
+.glass-card p{min-height:0;margin:0 0 6px}
+.glass-stats{display:flex;gap:16px;margin:12px 0 0;padding-top:14px;
+ border-top:1px solid color-mix(in srgb,var(--text) 16%,transparent);
+ font-size:12.5px;font-weight:800;color:var(--muted)}
+.glass-stats span::before{content:"◆ ";color:var(--g1);font-size:9px;vertical-align:2px}
+.glass-btn{display:flex;width:fit-content;margin:16px 0 0 auto}
+/* Selector de temas: todos los chips equivalentes, activo clarísimo */
+.themes{align-items:stretch}
+.themes button{flex:1 1 auto;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.themes button[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2,#a855f7));
+ color:#fff;border-color:transparent;box-shadow:0 14px 32px color-mix(in srgb,var(--accent) 45%,transparent),
+ inset 0 1px 0 #fff9}
+.themes button[aria-pressed=true]::before{content:"✓";font-weight:950}
+.menu-themes button{flex:0 1 auto}
+@media(max-width:640px){.app-card .phone{height:280px}.glass-icon{height:260px;padding:38px 64px 56px}
+ .themes button{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){.themes button{transition:none}}

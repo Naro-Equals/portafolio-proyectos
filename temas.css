@@ -26,3 +26,22 @@ body:has(.neralu-bar) input,body:has(.neralu-bar) select,body:has(.neralu-bar) t
 body:has(.neralu-bar) a{color:var(--accent,#38bdf8)}
 @media(max-width:640px){.neralu-bar{justify-content:center;text-align:center}body:has(.neralu-bar){padding-top:150px}.tema-vivo-nombre{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){body,article,.card,.tema-vivo-btn{transition:none}}
+/* Chips de tema equivalentes (portafolio y páginas de proyecto) */
+.themes{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.themes button{flex:1 1 auto;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:9px 15px;border:2px solid var(--border,#334155);border-radius:999px;background:var(--card,#0f172a);
+ color:var(--text,#e2e8f0);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+ transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.themes button:hover{transform:translateY(-2px)}
+.themes button[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2));
+ color:#fff;border-color:transparent;box-shadow:0 14px 32px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 1px 0 #fff9}
+.themes button[aria-pressed=true]::before{content:"✓";font-weight:950}
+.neralu-chips{flex:1 1 320px;justify-content:center}
+.neralu-chips button{flex:0 1 auto;min-height:34px;padding:6px 11px;font-size:10.5px}
+:root[data-theme=neon]{--bg:#020617;--card:#0f172a;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--border:#1e293b;--radius:18px}
+:root[data-theme=editorial]{--bg:#f5f0e8;--card:#fffdf7;--text:#16130e;--muted:#5c5548;--accent:#d9480f;--border:#16130e;--radius:2px}
+:root[data-theme=brutal]{--bg:#ffe600;--card:#ffffff;--text:#000;--muted:#222;--accent:#ff2e88;--border:#000;--radius:0}
+:root[data-theme=glass]{--bg:#1e1b4b;--card:#ffffff22;--text:#fff;--muted:#ddd6fe;--accent:#f0abfc;--border:#ffffff44;--radius:24px}
+:root[data-theme=galeria]{--bg:#fafafa;--card:#fff;--text:#111;--muted:#666;--accent:#111;--border:#e5e5e5;--radius:16px}
+:root[data-theme=bento]{--bg:#09090b;--card:#18181b;--text:#fafafa;--muted:#a1a1aa;--accent:#a3e635;--border:#27272a;--radius:24px}
+@media(prefers-reduced-motion:reduce){.themes button{transition:none}}

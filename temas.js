@@ -15,7 +15,40 @@ var FUENTES=["Inter,system-ui,Arial,sans-serif","Georgia,'Times New Roman',serif
 var DENSIDAD=[0.85,1,1.12,1.25];
 var NOMBRES1=['Aurora','Nebulosa','Órbita','Cristal','Cometa','Eclipse','Prisma','Marea','Volcán','Galaxia','Relámpago','Océano'];
 var NOMBRES2=['Viva','Eterna','Eléctrica','Secreta','Infinita','Danzante','Líquida','Estelar','Salvaje','Serena','Ardiente','Cósmica'];
-var auto=!reduced, timer=null, nombreEl=null, pausaBtn=null;
+var CLASICOS=['neon','editorial','brutal','glass','galeria','bento'];
+var eleccion='vivo';
+try{
+  var guardada=localStorage.temaEleccionNeralu;
+  if(guardada==='vivo'||CLASICOS.indexOf(guardada)>=0)eleccion=guardada;
+  else if(CLASICOS.indexOf(localStorage.temaMundoNeralu)>=0)eleccion=localStorage.temaMundoNeralu;
+}catch(e){}
+var auto=(eleccion==='vivo'&&!reduced), timer=null, nombreEl=null, pausaBtn=null;
+function persistir(){try{localStorage.temaEleccionNeralu=eleccion;
+  if(eleccion!=='vivo')localStorage.temaMundoNeralu=eleccion;}catch(e){}}
+function sincronizar(){
+  document.querySelectorAll('[data-theme]').forEach(function(b){
+    var on=b.dataset.theme===eleccion;
+    b.setAttribute('aria-pressed',String(on));
+    if(b.classList)b.classList.toggle('activo',on);
+  });
+  if(pausaBtn){
+    pausaBtn.textContent=eleccion!=='vivo'?'Reanudar temas vivos':(auto?'Pausar temas':'Reanudar temas');
+    pausaBtn.setAttribute('aria-pressed',String(eleccion==='vivo'&&!auto));
+  }
+}
+function limpiarVivo(){
+  ['--bg','--card','--text','--muted','--accent','--accent2','--accent3','--border','--radius','--fuente','--densidad','--angulo','--brillo']
+    .forEach(function(k){root.style.removeProperty(k);});
+  delete root.dataset.modoVivo;
+}
+function elegirClasico(nombre,etiqueta){
+  eleccion=nombre;auto=false;limpiarVivo();root.dataset.theme=nombre;persistir();
+  if(nombreEl)nombreEl.textContent='Tema clásico: '+(etiqueta||nombre);
+  sincronizar();programar();
+}
+function elegirVivo(){
+  eleccion='vivo';auto=!reduced;persistir();generar();sincronizar();programar();
+}
 function hsl(h,s,l){return 'hsl('+((h%360+360)%360)+' '+s+'% '+l+'%)';}
 function generar(){
   var h=Math.floor(rnd()*360), arm=pick(ARMONIAS), modo=pick(MODOS);
@@ -60,11 +93,10 @@ function programar(){
   if(timer)clearInterval(timer);
   if(auto&&!reduced)timer=setInterval(generar,18000);
 }
-function sorpresa(){generar();programar();}
+function sorpresa(){elegirVivo();}
 function alternarPausa(){
-  auto=!auto;
-  if(pausaBtn){pausaBtn.textContent=auto?'Pausar temas':'Reanudar temas';pausaBtn.setAttribute('aria-pressed',String(!auto));}
-  programar();
+  if(eleccion!=='vivo'){elegirVivo();return;}
+  auto=!auto;sincronizar();programar();
 }
 function boton(texto,fn){
   var b=document.createElement('button');b.type='button';b.className='tema-vivo-btn';b.textContent=texto;
@@ -78,28 +110,45 @@ function montarControles(){
     var back=document.createElement('a');back.href='../index.html';back.className='neralu-brand';
     back.textContent='← MUNDO NERALU® · Proyectos de Neralu';
     host=document.createElement('div');host.className='tema-vivo-controles';
-    bar.appendChild(back);bar.appendChild(host);
+    var chips=document.createElement('div');chips.className='themes neralu-chips';
+    chips.setAttribute('role','group');chips.setAttribute('aria-label','Cambiar la piel del universo');
+    [['vivo','Tema Vivo ✦'],['neon','Neón Aurora'],['editorial','Tinta & Papel'],
+     ['brutal','Concreto Brutal'],['glass','Cristal Líquido'],['galeria','Museo Blanco'],
+     ['bento','Mosaico Nocturno']].forEach(function(par){
+      var c=document.createElement('button');c.type='button';c.dataset.theme=par[0];
+      c.setAttribute('aria-pressed','false');c.textContent=par[1];chips.appendChild(c);});
+    bar.appendChild(back);bar.appendChild(chips);bar.appendChild(host);
     document.body.insertBefore(bar,document.body.firstChild);
   }
   nombreEl=document.createElement('span');nombreEl.className='tema-vivo-nombre';nombreEl.setAttribute('aria-live','polite');
-  pausaBtn=boton(reduced?'Temas en pausa':'Pausar temas',alternarPausa);
+  pausaBtn=boton('Pausar temas',alternarPausa);
   host.appendChild(boton('Sorpréndeme ✦',sorpresa));
   host.appendChild(pausaBtn);
   host.appendChild(nombreEl);
 }
-/* Temas manuales clásicos: limpian el generativo y pausan el automático */
+/* Selector igual para todos: Tema Vivo y los 6 clásicos son chips
+   equivalentes; elegir uno se respeta y el automático no lo pisa. */
 document.querySelectorAll('[data-theme]').forEach(function(b){
   b.addEventListener('click',function(){
-    ['--bg','--card','--text','--muted','--accent','--accent2','--accent3','--border','--radius','--fuente','--densidad','--angulo','--brillo']
-      .forEach(function(k){root.style.removeProperty(k);});
-    delete root.dataset.modoVivo;
-    auto=false;if(pausaBtn)pausaBtn.textContent='Reanudar temas';
-    if(nombreEl)nombreEl.textContent='Tema clásico: '+b.textContent;
-    programar();
+    if(b.dataset.theme==='vivo')elegirVivo();
+    else elegirClasico(b.dataset.theme,b.textContent.trim());
   });
 });
 montarControles();
-generar(); /* cada visita nace con una combinación nueva */
+/* Re-montar oyentes si montarControles creó chips (páginas de proyecto) */
+document.querySelectorAll('.neralu-chips [data-theme]').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(b.dataset.theme==='vivo')elegirVivo();
+    else elegirClasico(b.dataset.theme,b.textContent.trim());
+  });
+});
+if(eleccion==='vivo'){generar();} /* cada visita nace con una combinación nueva */
+else{
+  limpiarVivo();root.dataset.theme=eleccion;
+  var activo=document.querySelector("[data-theme='"+eleccion+"']");
+  if(nombreEl)nombreEl.textContent='Tema clásico: '+(activo?activo.textContent.trim():eleccion);
+}
+sincronizar();
 programar();
-window.MundoNeraluTemas={generar:generar,aplicarGuardado:aplicarGuardado};
+window.MundoNeraluTemas={generar:generar,aplicarGuardado:aplicarGuardado,elegirVivo:elegirVivo,elegirClasico:elegirClasico};
 })();

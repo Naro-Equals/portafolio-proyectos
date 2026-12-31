@@ -25,3 +25,8 @@ a{color:var(--accent);font-weight:800;text-decoration:none}p{color:var(--muted);
 :root[data-theme=bento] article:nth-child(5n+1){grid-column:span 2}
 :root[data-theme=bento] article:nth-child(7n){grid-row:span 2}
 @media(max-width:640px){:root[data-theme=bento] article{grid-column:auto;grid-row:auto}}
+.apps{margin-top:72px}.apps h2{font-size:clamp(32px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:8px 0;text-transform:uppercase}
+:root[data-theme=galeria] .apps h2{text-transform:none;font-weight:600}
+.apps-intro{max-width:640px}.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.apps-grid article{transform:none}.apps-grid article:hover{transform:translateY(-6px)}
+.apps-grid h3{margin:0 0 8px;font-size:22px}

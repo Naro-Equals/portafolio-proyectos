@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.theme;localStorage.temaMundoNeralu=b.dataset.theme});document.documentElement.dataset.theme=localStorage.temaMundoNeralu||'neon';

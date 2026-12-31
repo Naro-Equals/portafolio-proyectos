@@ -1,0 +1,1 @@
+function tick(){let d=new Date();o.textContent=d.toLocaleTimeString('es-MX');f.textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}tick();setInterval(tick,1000);

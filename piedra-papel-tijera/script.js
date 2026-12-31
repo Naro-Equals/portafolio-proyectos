@@ -1,0 +1,2 @@
+let a=0,b=0;function play(x){let c=['piedra','papel','tijera'][Math.floor(Math.random()*3)];let win=(x=='piedra'&&c=='tijera')||(x=='papel'&&c=='piedra')||(x=='tijera'&&c=='papel');if(x==c)o.textContent='Empate: '+c;else if(win){a++;o.textContent='Ganaste, la computadora eligió '+c}else{b++;o.textContent='Perdiste, la computadora eligió '+c}s.textContent='tú '+a+' · computadora '+b}
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.choice)));

@@ -1,0 +1,1 @@
+function conv(){let x=+v.value;o.textContent=t.value=='c'?(x*9/5+32).toFixed(2)+' °F':t.value=='km'?(x*0.621371).toFixed(2)+' mi':(x*2.20462).toFixed(2)+' lb'}document.getElementById('v').addEventListener('input',conv);document.getElementById('t').addEventListener('change',conv);conv();

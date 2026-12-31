@@ -1,0 +1,1 @@
+function calc(){let imc=p.value/(a.value*a.value);o.textContent=imc.toFixed(1)+' · '+(imc<18.5?'Bajo peso':imc<25?'Saludable':imc<30?'Sobrepeso':'Obesidad')}document.getElementById('calcBtn').addEventListener('click',calc);calc();

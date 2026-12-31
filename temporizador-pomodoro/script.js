@@ -1,0 +1,2 @@
+let s=1500,t;function show(){o.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function start(){clearInterval(t);t=setInterval(()=>{if(s>0)s--;show()},1000)}function pause(){clearInterval(t)}function reset(){pause();s=1500;show()}show();
+document.getElementById('startBtn').addEventListener('click',start);document.getElementById('pauseBtn').addEventListener('click',pause);document.getElementById('resetBtn').addEventListener('click',reset);

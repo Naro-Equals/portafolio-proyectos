@@ -46,7 +46,15 @@ function newCard(info){
   var card=el('article','app-card');card.dataset.app=info.slug;
   var phone=el('div','phone');phone.setAttribute('aria-hidden','true');
   phone.appendChild(el('span','phone-notch'));
-  phone.appendChild(el('span','phone-icon',info.name.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase()));
+  var ic=el('span','icon ic-nueva phone-icon');
+  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');
+  [[9,9],[27,9],[9,27],[27,27]].forEach(function(xy){
+    var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',xy[0]);r.setAttribute('y',xy[1]);
+    r.setAttribute('width','13');r.setAttribute('height','13');r.setAttribute('rx','4');
+    svg.appendChild(r);});
+  ic.appendChild(svg);phone.appendChild(ic);
   phone.appendChild(el('span','phone-name',info.name));
   phone.appendChild(el('span','phone-bar'));phone.appendChild(el('span','phone-bar short'));
   card.appendChild(phone);

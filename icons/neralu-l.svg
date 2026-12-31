@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="neralu-l">
+<title>neralu-l — Mundo Neralu</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#059669"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<rect width="48" height="48" rx="13.5" fill="url(#g)"/>
+<rect width="48" height="48" rx="13.5" fill="url(#s)"/>
+<g fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='9' width='13' height='13' rx='4' fill='#fff' stroke='none'/><rect x='27' y='9' width='13' height='13' rx='4'/><rect x='9' y='27' width='13' height='13' rx='4'/><rect x='27' y='27' width='13' height='13' rx='6.5' fill='#fff' stroke='none'/></g>
+</svg>

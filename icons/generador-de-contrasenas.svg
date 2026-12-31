@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="generador-de-contrasenas">
+<title>generador-de-contrasenas — Mundo Neralu</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<rect width="48" height="48" rx="13.5" fill="url(#g)"/>
+<rect width="48" height="48" rx="13.5" fill="url(#s)"/>
+<g fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx='18' cy='24' r='10'/><path d='M26 18l14-9M34 13l5 6M29 16l4 5'/></g>
+</svg>

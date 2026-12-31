@@ -19,11 +19,11 @@ Doce proyectos web básicos hechos con HTML, CSS y JavaScript, reunidos en una s
 
 ## Apps y proyectos Mundo Neralu
 
-- [WallSync](https://github.com/Naro-Equals/wallsync) — Sincroniza fondos de pantalla entre dispositivos en tiempo real.
-- [Furia Arcana](https://github.com/Naro-Equals/furia-arcana) — Action-Roguelike / Idle Rush para Android, con aldea nevada en 3D.
-- [Neralu Display Care](https://github.com/Naro-Equals/neralu-display-care) — Barridos RGB y ruido para cuidar pantallas con retención de imagen.
-- [Neralu Audio Care](https://github.com/Naro-Equals/neralu-audio-care) — Calibración y cuidado del audio en Android.
-- [Neralu Lingua](https://github.com/Naro-Equals/neralu-lingua) — Traductor sin conexión con paquetes de idioma y ML Kit.
+- WallSync — APK próximamente: Sincroniza fondos de pantalla entre dispositivos en tiempo real.
+- Furia Arcana — APK próximamente: Action-Roguelike / Idle Rush para Android, con aldea nevada en 3D.
+- Neralu Display Care — APK próximamente: Barridos RGB y ruido para cuidar pantallas con retención de imagen.
+- Neralu Audio Care — APK próximamente: Calibración y cuidado del audio en Android.
+- Neralu Lingua — APK próximamente: Traductor sin conexión con paquetes de idioma y ML Kit.
 - [route-check-cli](https://github.com/Naro-Equals/route-check-cli) — Herramienta de consola en Python para validar, comparar y enviar rutas en CSV y Excel.
 - [driver-lite-app](https://github.com/Naro-Equals/driver-lite-app) — Aplicación web instalable para repartidores, con cola de pedidos sin conexión.
 - [sla-pulse-etl](https://github.com/Naro-Equals/sla-pulse-etl) — Proceso ETL en Python que calcula indicadores de SLA por zona y genera reportes.

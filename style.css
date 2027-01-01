@@ -397,3 +397,5 @@ body.menu-lock{overflow:hidden}
 @media(max-width:640px){.app-card .phone{height:280px}.glass-icon{height:260px;padding:38px 64px 56px}
  .themes button{flex:1 1 42%}}
 @media(prefers-reduced-motion:reduce){.themes button{transition:none}}
+
+.btn-download.is-soon,.glass-btn.is-soon{opacity:.65;cursor:default;pointer-events:none}

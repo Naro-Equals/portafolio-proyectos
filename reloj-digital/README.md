@@ -10,4 +10,4 @@ Reloj en vivo con hora y fecha en español.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham — Mundo Neralu.
+Proyecto de Naro — Mundo Neralu.

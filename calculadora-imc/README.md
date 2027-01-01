@@ -10,4 +10,4 @@ Calcula el índice de masa corporal a partir de peso y estatura.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham — Mundo Neralu.
+Proyecto de Naro — Mundo Neralu.

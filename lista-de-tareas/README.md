@@ -10,4 +10,4 @@ App de tareas con agregar, completar, eliminar y guardado en el navegador.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham.
+Proyecto de Naro.

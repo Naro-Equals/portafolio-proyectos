@@ -10,4 +10,4 @@ Calculadora funcional con operaciones básicas y teclado en pantalla.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham.
+Proyecto de Naro.

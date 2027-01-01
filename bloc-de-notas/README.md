@@ -10,4 +10,4 @@ Notas rápidas que se guardan automáticamente en el navegador.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham — Mundo Neralu.
+Proyecto de Naro — Mundo Neralu.

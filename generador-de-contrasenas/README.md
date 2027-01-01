@@ -10,4 +10,4 @@ Genera contraseñas seguras con longitud configurable y botón para copiar.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham.
+Proyecto de Naro.

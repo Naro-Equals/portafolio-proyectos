@@ -10,4 +10,4 @@ Encuentra las parejas de cartas en el menor número de intentos.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham — Mundo Neralu.
+Proyecto de Naro — Mundo Neralu.

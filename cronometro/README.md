@@ -10,4 +10,4 @@ Cronómetro con iniciar, pausar, reiniciar y registro de vueltas.
 ## Cómo usarlo
 Abre `index.html` en tu navegador o publícalo con GitHub Pages.
 
-Proyecto de Abraham — Mundo Neralu.
+Proyecto de Naro — Mundo Neralu.

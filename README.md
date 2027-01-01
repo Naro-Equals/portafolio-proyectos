@@ -1,4 +1,4 @@
-# Mundo Neralu — Portafolio de proyectos de Abraham
+# Mundo Neralu — Portafolio de proyectos de Naro
 
 Doce proyectos web básicos hechos con HTML, CSS y JavaScript, reunidos en una sola web.
 
@@ -37,4 +37,4 @@ Web oficial: https://naro-equals.github.io/portafolio-proyectos/
 
 Consulta [SECURITY.md](./SECURITY.md): CSP restrictiva, sin `eval`, sin recursos externos y pasos para publicar en GitHub Pages con HTTPS.
 
-© 2026 Abraham García / Mundo Neralu — Todos los derechos reservados (ver `LICENSE`).
+© 2026 Naro / Mundo Neralu — Todos los derechos reservados (ver `LICENSE`).

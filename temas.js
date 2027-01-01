@@ -54,12 +54,44 @@ if(document.querySelector('script[src="../temas.js"]')){
   bar.appendChild(back);
   document.body.insertBefore(bar,document.body.firstChild);
 }
-/* Transición glitch al cambiar de tema: ~640 ms de cortes RGB y franjas
-   (overlay sin texto, pointer-events:none, sin mix-blend-mode ni capas que
-   dupliquen contenido). El tema nuevo entra en el pico del glitch (~200 ms)
-   y todo termina limpio. Sin glitch en la carga inicial ni con
+/* Transición glitch VHS al cambiar de tema: ~640 ms de distorsión
+   ondulada (feTurbulence + feDisplacementMap sobre el body, como señal
+   analógica dañada), aberración cromática cian/magenta y franjas con
+   scanlines (overlay sin texto, pointer-events:none, sin mix-blend-mode
+   ni capas que dupliquen contenido). El tema nuevo entra en el pico del
+   glitch (~200 ms) y todo termina limpio: clase fuera, filtro fuera,
+   escala de desplazamiento en 0. Sin glitch en la carga inicial ni con
    prefers-reduced-motion; si la pestaña está oculta, cambio directo. */
-var franjas=null,glitcheando=false;
+var franjas=null,glitcheando=false,turb=null,disp=null;
+function crearFiltroVHS(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('width','0');svg.setAttribute('height','0');
+  svg.setAttribute('aria-hidden','true');
+  svg.style.position='absolute';
+  var defs=document.createElementNS(NS,'defs');
+  var filtro=document.createElementNS(NS,'filter');
+  filtro.setAttribute('id','neralu-vhs');
+  filtro.setAttribute('x','-6%');filtro.setAttribute('y','-2%');
+  filtro.setAttribute('width','112%');filtro.setAttribute('height','104%');
+  turb=document.createElementNS(NS,'feTurbulence');
+  turb.setAttribute('type','fractalNoise');
+  /* Frecuencia baja en X y alta en Y: ondas horizontales que deforman
+     la imagen por franjas, como señal VHS dañada. */
+  turb.setAttribute('baseFrequency','0.0009 0.09');
+  turb.setAttribute('numOctaves','1');
+  turb.setAttribute('seed','7');
+  turb.setAttribute('result','ruido');
+  disp=document.createElementNS(NS,'feDisplacementMap');
+  disp.setAttribute('in','SourceGraphic');
+  disp.setAttribute('in2','ruido');
+  disp.setAttribute('scale','0');
+  disp.setAttribute('xChannelSelector','R');
+  disp.setAttribute('yChannelSelector','G');
+  filtro.appendChild(turb);filtro.appendChild(disp);
+  defs.appendChild(filtro);svg.appendChild(defs);
+  document.body.appendChild(svg);
+}
 function cambiarConGlitch(){
   if(reduced||glitcheando||document.hidden){generar();return;}
   glitcheando=true;
@@ -68,13 +100,34 @@ function cambiarConGlitch(){
     franjas.className='neralu-glitch-franjas';
     franjas.setAttribute('aria-hidden','true');
     document.body.appendChild(franjas);
+    crearFiltroVHS();
   }
+  turb.setAttribute('seed',String(1+Math.floor(Math.random()*97)));
   root.classList.add('neralu-glitch-cambio');
+  var inicio=performance.now(),ultimoPaso=-1;
+  function cuadro(ahora){
+    var t=ahora-inicio;
+    if(t>=640){
+      disp.setAttribute('scale','0');
+      document.body.style.filter='';
+      root.classList.remove('neralu-glitch-cambio');
+      glitcheando=false;
+      return;
+    }
+    /* Pasos de ~45 ms: la señal salta, no fluye suave. */
+    var paso=Math.floor(t/45);
+    if(paso!==ultimoPaso){
+      ultimoPaso=paso;
+      var env=Math.sin(Math.PI*Math.min(t/640*1.12,1));
+      var escala=Math.max(0,26*env+(Math.random()*10-5)*env);
+      disp.setAttribute('scale',escala.toFixed(1));
+      var rgb=(2+5*env).toFixed(1),signo=(paso%2===0)?1:-1;
+      document.body.style.filter='url(#neralu-vhs) drop-shadow('+(signo*rgb)+'px 0 rgba(34,211,238,.55)) drop-shadow('+(-signo*rgb)+'px 0 rgba(240,171,252,.55)) saturate('+(1+.6*env).toFixed(2)+')';
+    }
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
   setTimeout(generar,200);
-  setTimeout(function(){
-    root.classList.remove('neralu-glitch-cambio');
-    glitcheando=false;
-  },640);
 }
 generar(); /* cada refresco, un tema nuevo (sin glitch al cargar) */
 if(!reduced)setInterval(cambiarConGlitch,18000);

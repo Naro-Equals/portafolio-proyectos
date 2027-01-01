@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Neralu Chrome Studio, de Naro: generador interactivo de manifest.json y temas para Google Chrome con degradados estilo Instagram y doble polaridad OLED / Blanco Luminoso.">
+<meta name="robots" content="index,follow">
+<title>Neralu Chrome Studio — Temas para Chrome de Naro · Mundo Neralu</title>
+<link rel="canonical" href="https://naro-equals.github.io/portafolio-proyectos/neralu-chrome-studio/">
+<link rel="icon" href="../icons/neralu-chrome-studio.svg">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Mundo Neralu">
+<meta property="og:title" content="Neralu Chrome Studio — Temas para Chrome de Naro">
+<meta property="og:description" content="Generador interactivo de manifest.json y temas para Google Chrome con degradados estilo Instagram y doble polaridad OLED / Blanco Luminoso.">
+<meta property="og:url" content="https://naro-equals.github.io/portafolio-proyectos/neralu-chrome-studio/">
+<meta property="og:image" content="https://naro-equals.github.io/portafolio-proyectos/icons/neralu-chrome-studio.svg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="../">MUNDO NERALU®</a><a class="back" href="../#apps">← Volver a la constelación</a></header>
+<main>
+<section class="hero">
+<p class="tag">✦ EXTENSIÓN / TEMA PARA CHROME</p>
+<h1 data-text="Neralu Chrome Studio">Neralu Chrome Studio</h1>
+<p class="lead">Generador interactivo de <strong>manifest.json</strong> y temas para Google Chrome con degradados estilo Instagram y doble polaridad <strong>OLED / Blanco Luminoso</strong>.</p>
+<p class="pill"><span class="dot" aria-hidden="true"></span> En desarrollo · próximamente la extensión completa</p>
+</section>
+
+<section class="glass" aria-labelledby="demo-titulo">
+<h2 id="demo-titulo">Pruébalo en vivo</h2>
+<p class="sub">Diseña tu tema, mira la ventana de Chrome en tiempo real y descarga el <strong>manifest.json</strong> generado aquí mismo, en tu navegador. Nada se envía a ningún servidor.</p>
+<div class="demo">
+<div>
+<label for="theme-name">Nombre del tema</label>
+<input type="text" id="theme-name" maxlength="60" value="Neralu Atardecer" autocomplete="off">
+<div class="colors">
+<div><label for="c-frame">Marco</label><input type="color" id="c-frame" value="#1f1145"></div>
+<div><label for="c-toolbar">Barra</label><input type="color" id="c-toolbar" value="#2e1065"></div>
+<div><label for="c-g1">Degradado inicio</label><input type="color" id="c-g1" value="#db2777"></div>
+<div><label for="c-g2">Degradado fin</label><input type="color" id="c-g2" value="#2563eb"></div>
+</div>
+<fieldset><legend>Polaridad</legend>
+<label class="radio"><input type="radio" name="polarity" value="oled" checked> OLED · negro profundo</label>
+<label class="radio"><input type="radio" name="polarity" value="luminoso"> Blanco Luminoso</label>
+</fieldset>
+<div class="btns" role="group" aria-label="Temas rápidos">
+<button type="button" data-preset="instagram">Instagram</button>
+<button type="button" data-preset="aurora">Aurora</button>
+<button type="button" data-preset="oled">OLED puro</button>
+<button type="button" data-preset="luminoso">Luminoso</button>
+</div>
+<div class="btns">
+<button type="button" class="primary" id="download">Descargar manifest.json ↓</button>
+<button type="button" id="copy">Copiar JSON</button>
+</div>
+<p class="note" id="status" role="status">Listo: ajusta los colores y descarga tu tema.</p>
+</div>
+<div>
+<div class="browser" id="preview" aria-label="Vista previa de ventana de Chrome">
+<div class="browser-top"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="tabs"><span class="tab" id="tab-name">Neralu Atardecer</span><span class="tab off">Mundo Neralu</span></div></div>
+<p class="omni"><span>chrome://newtab — tu tema, tu órbita</span></p>
+<div class="page"><h3>Tu Chrome,<br>con brillos.</h3><p>Degradado vivo, cristal y la polaridad que elijas: negro OLED para la noche o blanco luminoso para el día.</p>
+<div class="cards" aria-hidden="true"><i></i><i></i><i></i></div></div>
+</div>
+<label for="manifest-out">manifest.json generado</label>
+<pre id="manifest-out" tabindex="0"></pre>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="funciones-titulo">
+<h2 id="funciones-titulo">Lo que hará</h2>
+<div class="grid">
+<article class="feature"><b>Generador de manifest.json</b><p>Tema de Chrome listo para cargar, sin escribir JSON a mano.</p></article>
+<article class="feature"><b>Degradados estilo Instagram</b><p>Combinaciones vivas de color para marco, barra y página nueva.</p></article>
+<article class="feature"><b>Doble polaridad</b><p>OLED negro profundo o Blanco Luminoso, según tu pantalla y tu hora.</p></article>
+<article class="feature"><b>Vista previa en vivo</b><p>Ves la ventana completa antes de descargar: lo que ves es lo que instalas.</p></article>
+</div>
+</section>
+<p class="note">Estado honesto: la extensión completa está en desarrollo. Esta página es su sitio oficial dentro de Mundo Neralu y la demo ya genera temas reales en tu navegador.</p>
+</main>
+<footer><span>© 2026 Naro / Mundo Neralu</span><a href="../">Volver a Mundo Neralu ↑</a></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

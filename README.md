@@ -32,6 +32,8 @@ También forma parte de [Tonalix Group](https://naro-equals.github.io/tonalix-gr
 - Neralu TV Launcher — Launcher cinematográfico para Android TV.
 - Neralu L Launcher — Launcher Android rápido y personalizable.
 - Neralu Remote — Tu TV en la palma de la mano (mando Wi-Fi).
+- [Neralu Chrome Studio](./neralu-chrome-studio/) — Generador de manifest.json y temas para Chrome con degradados estilo Instagram y doble polaridad OLED / Blanco Luminoso (en desarrollo, demo en vivo).
+- [EscudoClave](./escudoclave/) — Bóveda y auditoría de seguridad Chrome Manifest V3: rotación de contraseñas, análisis de complejidad, monitoreo 2FA y verificación de sesión (en desarrollo, demo local).
 
 La descarga oficial de cada app vive en la web de Mundo Neralu y en
 [mundo-neralu-descargas](https://github.com/Naro-Equals/mundo-neralu-descargas).

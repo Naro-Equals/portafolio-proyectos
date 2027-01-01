@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="EscudoClave, de Naro: bóveda y auditoría de seguridad con extensión Chrome Manifest V3, rotación de contraseñas, análisis de complejidad, monitoreo 2FA y verificación proactiva de sesión.">
+<meta name="robots" content="index,follow">
+<title>EscudoClave — Bóveda y auditoría de seguridad de Naro · Mundo Neralu</title>
+<link rel="canonical" href="https://naro-equals.github.io/portafolio-proyectos/escudoclave/">
+<link rel="icon" href="../icons/escudoclave.svg">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Mundo Neralu">
+<meta property="og:title" content="EscudoClave — Bóveda y auditoría de seguridad de Naro">
+<meta property="og:description" content="Bóveda y auditoría de seguridad con extensión Chrome Manifest V3, rotación de contraseñas, análisis de complejidad, monitoreo 2FA y verificación proactiva de sesión.">
+<meta property="og:url" content="https://naro-equals.github.io/portafolio-proyectos/escudoclave/">
+<meta property="og:image" content="https://naro-equals.github.io/portafolio-proyectos/icons/escudoclave.svg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="../">MUNDO NERALU®</a><a class="back" href="../#apps">← Volver a la constelación</a></header>
+<main>
+<section class="hero">
+<p class="tag">✦ EXTENSIÓN CHROME MANIFEST V3</p>
+<h1 data-text="EscudoClave">EscudoClave</h1>
+<p class="lead">Bóveda y auditoría de seguridad con extensión Chrome Manifest V3, <strong>rotación de contraseñas</strong>, análisis de complejidad, <strong>monitoreo 2FA</strong> y verificación proactiva de sesión.</p>
+<p class="pill"><span class="dot" aria-hidden="true"></span> En desarrollo · próximamente la extensión completa</p>
+</section>
+
+<section class="glass" aria-labelledby="demo-titulo">
+<h2 id="demo-titulo">Auditor local en vivo</h2>
+<p class="sub">Prueba la fuerza de una contraseña y genera una fuerte. <strong>Todo ocurre en tu navegador</strong>: esta página no envía, no guarda y no registra nada (su política de seguridad bloquea cualquier conexión saliente). Aun así, por buena costumbre, no pegues aquí contraseñas reales importantes; prueba con una parecida.</p>
+<div class="demo">
+<div>
+<label for="pwd">Contraseña a auditar</label>
+<input type="password" id="pwd" maxlength="128" autocomplete="off" placeholder="Escribe una de prueba…">
+<div class="btns">
+<button type="button" id="toggle">Mostrar</button>
+<button type="button" id="clear">Limpiar</button>
+</div>
+<label for="gen-len">Generador fuerte · longitud <span id="gen-len-val">20</span></label>
+<input class="range" type="range" id="gen-len" min="12" max="40" value="20">
+<label class="radio"><input type="checkbox" id="gen-symbols" checked> Incluir símbolos</label>
+<label class="radio"><input type="checkbox" id="gen-numbers" checked> Incluir números</label>
+<div class="btns">
+<button type="button" class="primary" id="generate">Generar contraseña fuerte</button>
+<button type="button" id="copy-gen">Copiar generada</button>
+</div>
+<label for="generated">Contraseña generada</label>
+<input type="text" id="generated" readonly autocomplete="off" placeholder="Aquí aparecerá, solo en tu navegador">
+<p class="note" id="status" role="status">Generada con el generador criptográfico de tu navegador (crypto.getRandomValues).</p>
+</div>
+<div>
+<p class="tag">PUNTUACIÓN</p>
+<p class="score"><span id="score">0</span><small>/100</small></p>
+<div class="meter" aria-hidden="true"><i id="meter-bar"></i></div>
+<p class="sub" id="verdict">Escribe una contraseña de prueba para auditarla.</p>
+<p class="sub" id="entropy"></p>
+<ul class="check" id="checklist">
+<li data-check="len12">Al menos 12 caracteres</li>
+<li data-check="len16">16 o más caracteres (recomendado)</li>
+<li data-check="upper">Mayúsculas</li>
+<li data-check="lower">Minúsculas</li>
+<li data-check="digit">Números</li>
+<li data-check="symbol">Símbolos</li>
+<li data-check="variety">Sin secuencias obvias (123, abc, qwerty…)</li>
+<li data-check="common">No es una contraseña común</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="funciones-titulo">
+<h2 id="funciones-titulo">Lo que hará</h2>
+<div class="grid">
+<article class="feature"><b>Bóveda Manifest V3</b><p>Extensión de Chrome moderna para guardar y auditar tus claves.</p></article>
+<article class="feature"><b>Rotación de contraseñas</b><p>Avisos para renovar claves viejas antes de que sean un riesgo.</p></article>
+<article class="feature"><b>Análisis de complejidad</b><p>El mismo criterio de esta demo: longitud, variedad y entropía.</p></article>
+<article class="feature"><b>Monitoreo 2FA y sesión</b><p>Verificación proactiva de sesión y de tu segundo factor.</p></article>
+</div>
+</section>
+<p class="note">Estado honesto: la extensión completa está en desarrollo. Esta página es su sitio oficial dentro de Mundo Neralu y la demo ya audita y genera contraseñas de forma 100% local.</p>
+</main>
+<footer><span>© 2026 Naro / Mundo Neralu</span><a href="../">Volver a Mundo Neralu ↑</a></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

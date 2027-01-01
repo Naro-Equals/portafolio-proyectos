@@ -54,7 +54,29 @@ if(document.querySelector('script[src="../temas.js"]')){
   bar.appendChild(back);
   document.body.insertBefore(bar,document.body.firstChild);
 }
-generar(); /* cada refresco, un tema nuevo */
-if(!reduced)setInterval(generar,18000);
-window.MundoNeraluTemas={generar:generar};
+/* Transición glitch al cambiar de tema: ~640 ms de cortes RGB y franjas
+   (overlay sin texto, pointer-events:none, sin mix-blend-mode ni capas que
+   dupliquen contenido). El tema nuevo entra en el pico del glitch (~200 ms)
+   y todo termina limpio. Sin glitch en la carga inicial ni con
+   prefers-reduced-motion; si la pestaña está oculta, cambio directo. */
+var franjas=null,glitcheando=false;
+function cambiarConGlitch(){
+  if(reduced||glitcheando||document.hidden){generar();return;}
+  glitcheando=true;
+  if(!franjas){
+    franjas=document.createElement('div');
+    franjas.className='neralu-glitch-franjas';
+    franjas.setAttribute('aria-hidden','true');
+    document.body.appendChild(franjas);
+  }
+  root.classList.add('neralu-glitch-cambio');
+  setTimeout(generar,200);
+  setTimeout(function(){
+    root.classList.remove('neralu-glitch-cambio');
+    glitcheando=false;
+  },640);
+}
+generar(); /* cada refresco, un tema nuevo (sin glitch al cargar) */
+if(!reduced)setInterval(cambiarConGlitch,18000);
+window.MundoNeraluTemas={generar:generar,cambiarConGlitch:cambiarConGlitch};
 })();

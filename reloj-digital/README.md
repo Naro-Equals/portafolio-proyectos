@@ -1,13 +1,8 @@
 # Reloj digital
 
-Reloj en vivo con hora y fecha en español.
+Hora local con fecha completa en español, 8 zonas horarias mundiales, formato 12/24 h persistente, pantalla completa y alarma simple con sonido WebAudio.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

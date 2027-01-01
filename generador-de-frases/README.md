@@ -1,13 +1,8 @@
 # Generador de frases
 
-Frases motivadoras al azar con botón para copiar.
+Categorías (motivación, código, calma), historial sin repetir hasta agotar la lista, favoritas locales, frase del día determinista, copiar y compartir.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

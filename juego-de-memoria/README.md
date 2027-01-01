@@ -1,13 +1,8 @@
 # Juego de memoria
 
-Encuentra las parejas de cartas en el menor número de intentos.
+Niveles de 6/8/12 parejas, 4 temas de símbolos, temporizador, contador de movimientos y récord local por nivel.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

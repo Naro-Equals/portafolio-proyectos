@@ -1,13 +1,8 @@
 # Bloc de notas
 
-Notas rápidas que se guardan automáticamente en el navegador.
+Múltiples notas con título, búsqueda, fijar nota, contador de palabras/caracteres, autoguardado local validado, copiar y descargar como .txt.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

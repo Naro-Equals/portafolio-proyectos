@@ -1,13 +1,8 @@
 # Cronómetro
 
-Cronómetro con iniciar, pausar, reiniciar y registro de vueltas.
+Centésimas, vueltas con parciales y diferencias, mejor/peor vuelta, promedio, copiar tiempos y atajos (Espacio iniciar/pausar, L vuelta).
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

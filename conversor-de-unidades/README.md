@@ -1,13 +1,8 @@
 # Conversor de unidades
 
-Convierte temperatura, distancia y peso en tiempo real.
+Siete categorías (longitud, peso, temperatura, volumen, velocidad, datos y tiempo), intercambio origen/destino, historial reciente y copiar resultado. Conversión en tiempo real con factores exactos.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
+- HTML5, CSS3, JavaScript
 
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
-
-Proyecto de Naro.
+Proyecto de Naro — Mundo Neralu.

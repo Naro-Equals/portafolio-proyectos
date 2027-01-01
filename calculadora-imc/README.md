@@ -1,13 +1,8 @@
 # Calculadora de IMC
 
-Calcula el índice de masa corporal a partir de peso y estatura.
+IMC con categoría, barra visual, rango de peso saludable y peso ideal aproximado, unidades métricas e imperiales e historial local opcional. Referencia general, no consejo médico.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
-
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
+- HTML5, CSS3, JavaScript
 
 Proyecto de Naro — Mundo Neralu.

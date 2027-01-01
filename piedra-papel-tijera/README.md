@@ -1,13 +1,8 @@
 # Piedra, papel o tijera
 
-Juego contra la computadora con marcador.
+Marcador persistente, empates, racha actual y mejor racha, porcentaje de victorias, modo mejor de 5 y animación de manos.
 
 ## Tecnologías
-- HTML5
-- CSS3
-- JavaScript
+- HTML5, CSS3, JavaScript
 
-## Cómo usarlo
-Abre `index.html` en tu navegador o publícalo con GitHub Pages.
-
-Proyecto de Naro.
+Proyecto de Naro — Mundo Neralu.

@@ -1,6 +1,11 @@
-# Mundo Neralu — Portafolio de proyectos de Naro
+# Mundo Neralu — Apps Android y proyectos web de Naro
 
-Doce proyectos web básicos hechos con HTML, CSS y JavaScript, reunidos en una sola web.
+**Web oficial: https://naro-equals.github.io/portafolio-proyectos/**
+
+Mundo Neralu es el universo de **Naro**, desarrollador web y creador de apps Android:
+descarga oficial y verificada (APK ofuscado con SHA-256) de sus apps y doce
+proyectos web funcionales hechos con HTML, CSS y JavaScript, reunidos en una sola web.
+También forma parte de [Tonalix Group](https://naro-equals.github.io/tonalix-group/).
 
 ## Proyectos
 
@@ -19,11 +24,17 @@ Doce proyectos web básicos hechos con HTML, CSS y JavaScript, reunidos en una s
 
 ## Apps y proyectos Mundo Neralu
 
-- WallSync — APK próximamente: Sincroniza fondos de pantalla entre dispositivos en tiempo real.
-- Furia Arcana — APK próximamente: Action-Roguelike / Idle Rush para Android, con aldea nevada en 3D.
-- Neralu Display Care — APK próximamente: Barridos RGB y ruido para cuidar pantallas con retención de imagen.
-- Neralu Audio Care — APK próximamente: Calibración y cuidado del audio en Android.
-- Neralu Lingua — APK próximamente: Traductor sin conexión con paquetes de idioma y ML Kit.
+- WallSync — Sincroniza fondos de pantalla entre dispositivos Android en tiempo real.
+- Furia Arcana — Action-roguelike / idle rush para Android, con aldea nevada en 3D.
+- Neralu Display Care — Barridos RGB y ruido para cuidar pantallas con retención de imagen.
+- Neralu Audio Care — Calibración y cuidado del audio en Android.
+- Neralu Lingua — Traductor sin conexión con paquetes de idioma y ML Kit.
+- Neralu TV Launcher — Launcher cinematográfico para Android TV.
+- Neralu L Launcher — Launcher Android rápido y personalizable.
+- Neralu Remote — Tu TV en la palma de la mano (mando Wi-Fi).
+
+La descarga oficial de cada app vive en la web de Mundo Neralu y en
+[mundo-neralu-descargas](https://github.com/Naro-Equals/mundo-neralu-descargas).
 - [route-check-cli](https://github.com/Naro-Equals/route-check-cli) — Herramienta de consola en Python para validar, comparar y enviar rutas en CSV y Excel.
 - [driver-lite-app](https://github.com/Naro-Equals/driver-lite-app) — Aplicación web instalable para repartidores, con cola de pedidos sin conexión.
 - [sla-pulse-etl](https://github.com/Naro-Equals/sla-pulse-etl) — Proceso ETL en Python que calcula indicadores de SLA por zona y genera reportes.

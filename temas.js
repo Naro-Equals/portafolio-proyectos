@@ -26,7 +26,7 @@ var auto=(eleccion==='vivo'&&!reduced), timer=null, nombreEl=null, pausaBtn=null
 function persistir(){try{localStorage.temaEleccionNeralu=eleccion;
   if(eleccion!=='vivo')localStorage.temaMundoNeralu=eleccion;}catch(e){}}
 function sincronizar(){
-  document.querySelectorAll('[data-theme]').forEach(function(b){
+  document.querySelectorAll('button[data-theme]').forEach(function(b){
     var on=b.dataset.theme===eleccion;
     b.setAttribute('aria-pressed',String(on));
     if(b.classList)b.classList.toggle('activo',on);
@@ -43,7 +43,7 @@ function limpiarVivo(){
 }
 function elegirClasico(nombre,etiqueta){
   eleccion=nombre;auto=false;limpiarVivo();root.dataset.theme=nombre;persistir();
-  if(nombreEl)nombreEl.textContent='Tema clásico: '+(etiqueta||nombre);
+  if(nombreEl)nombreEl.textContent='Tema clásico: '+((etiqueta&&etiqueta.length<40)?etiqueta:nombre);
   sincronizar();programar();
 }
 function elegirVivo(){
@@ -128,7 +128,7 @@ function montarControles(){
 }
 /* Selector igual para todos: Tema Vivo y los 6 clásicos son chips
    equivalentes; elegir uno se respeta y el automático no lo pisa. */
-document.querySelectorAll('[data-theme]').forEach(function(b){
+document.querySelectorAll('button[data-theme]').forEach(function(b){
   b.addEventListener('click',function(){
     if(b.dataset.theme==='vivo')elegirVivo();
     else elegirClasico(b.dataset.theme,b.textContent.trim());
@@ -145,7 +145,7 @@ document.querySelectorAll('.neralu-chips [data-theme]').forEach(function(b){
 if(eleccion==='vivo'){generar();} /* cada visita nace con una combinación nueva */
 else{
   limpiarVivo();root.dataset.theme=eleccion;
-  var activo=document.querySelector("[data-theme='"+eleccion+"']");
+  var activo=document.querySelector("button[data-theme='"+eleccion+"']");
   if(nombreEl)nombreEl.textContent='Tema clásico: '+(activo?activo.textContent.trim():eleccion);
 }
 sincronizar();

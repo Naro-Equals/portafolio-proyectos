@@ -557,3 +557,34 @@ img{max-width:100%;height:auto}
   .brand,.menu-btn{font-size:10px;padding:9px 11px}
   .hero h1{font-size:11vw}
 }
+
+/* ===== Móvil acomodado, un poco más grande (2027-01-01) ===== */
+@media(max-width:820px){
+  body{padding:24px 4.5vw 40px}
+  .topbar{top:12px;left:4.5vw;right:4.5vw}
+  .brand,.menu-btn{font-size:12px;padding:11px 15px}
+  .hero{padding-top:74px}
+  .hero .tag{font-size:13px;margin:0 0 16px}
+  .hero h1{font-size:12.8vw;line-height:1}
+  .hero-sub{font-size:18px;line-height:1.5;padding:18px 20px;margin-top:24px;border-radius:24px}
+  .hero-ctas{gap:12px;margin:24px 0 12px}
+  .hero-ctas .cta{min-height:56px;padding:14px 20px;font-size:17px}
+  .hero-trust{font-size:.95rem;line-height:1.55}
+  .apps,.liquid,.gallery-scroll,.listing,.manual,.founder,.voices{margin-top:76px}
+  .apps h2,.liquid-head h2,.gallery-scroll h2,.listing h2,.manual h2,.founder h2,.voices h2{font-size:11.6vw;line-height:.98}
+  .apps-intro,.liquid-head>p:not(.tag){font-size:17.5px;line-height:1.58}
+  .apps-grid{grid-template-columns:1fr;gap:26px;margin-top:36px}
+  .app-card{width:100%}
+  .app-card .phone{height:348px}
+  .app-card .phone-icon{width:150px;height:150px}
+  .glass-icon{height:308px;padding:44px 72px 62px}
+  .app-card>p{font-size:16.5px;line-height:1.55}
+  .app-card .features{font-size:14.5px;line-height:1.55}
+  .menu-links a{font-size:clamp(30px,9vw,46px);padding:11px 0}
+}
+@media(max-width:380px){
+  .brand,.menu-btn{font-size:11px;padding:10px 12px}
+  .hero h1{font-size:12.4vw}
+  .hero-sub{font-size:17px}
+  .apps h2,.liquid-head h2,.gallery-scroll h2,.listing h2,.manual h2,.founder h2,.voices h2{font-size:11.2vw}
+}

@@ -45,3 +45,62 @@ body:has(.neralu-bar) a{color:var(--accent,#38bdf8)}
 :root[data-theme=galeria]{--bg:#fafafa;--card:#fff;--text:#111;--muted:#666;--accent:#111;--border:#e5e5e5;--radius:16px}
 :root[data-theme=bento]{--bg:#09090b;--card:#18181b;--text:#fafafa;--muted:#a1a1aa;--accent:#a3e635;--border:#27272a;--radius:24px}
 @media(prefers-reduced-motion:reduce){.themes button{transition:none}}
+
+/* ===== Negro glitch «playera con brillos» =====
+   Activo en Mosaico Nocturno, Neón Aurora y modos oscuros del Tema Vivo
+   (fondo negro). Lentejuelas que titilan + grano de tela + scanlines y
+   cortes glitch breves. Solo CSS, sin librerías; no bloquea clics. */
+:root[data-theme=bento]:not([data-modo-vivo]) body::before,
+:root[data-theme=neon]:not([data-modo-vivo]) body::before,
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) body::before{
+  content:"";position:fixed;inset:0;z-index:55;pointer-events:none;
+  background:
+    radial-gradient(circle at 22% 30%,#ffffffd9 0 1px,transparent 1.8px),
+    radial-gradient(circle at 68% 12%,color-mix(in srgb,var(--accent) 85%,#fff) 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 84% 62%,#ffffffb3 0 1px,transparent 1.8px),
+    radial-gradient(circle at 40% 78%,color-mix(in srgb,var(--accent2) 85%,#fff) 0 1.3px,transparent 2.4px),
+    radial-gradient(circle at 10% 88%,#ffffff99 0 .9px,transparent 1.6px),
+    radial-gradient(circle at 55% 45%,#ffffffcc 0 1px,transparent 2px),
+    repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#00000033 0 1px,transparent 1px 3px);
+  background-size:130px 130px,190px 190px,160px 160px,230px 230px,110px 110px,270px 270px,3px 3px,3px 3px;
+  mix-blend-mode:screen;opacity:.55;
+  animation:neralu-titila 3.4s ease-in-out infinite alternate}
+@keyframes neralu-titila{from{opacity:.38}to{opacity:.72}}
+:root[data-theme=bento]:not([data-modo-vivo]) body::after,
+:root[data-theme=neon]:not([data-modo-vivo]) body::after,
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) body::after{
+  content:"";position:fixed;inset:-4% 0;z-index:56;pointer-events:none;opacity:0;
+  background:
+    linear-gradient(90deg,transparent 0 12%,#22d3ee59 12% 46%,transparent 46%),
+    linear-gradient(90deg,transparent 0 58%,#f0abfc4d 58% 88%,transparent 88%),
+    repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 4px);
+  background-size:100% 7px,100% 11px,100% 4px;
+  background-position:0 18%,0 64%,0 0;background-repeat:no-repeat,no-repeat,repeat;
+  mix-blend-mode:screen;
+  animation:neralu-glitch 7s steps(1,end) infinite}
+@keyframes neralu-glitch{
+  0%,88%,100%{opacity:0;transform:translateX(0)}
+  89%{opacity:.85;transform:translateX(-4px)}
+  90%{opacity:.5;transform:translateX(3px)}
+  91%{opacity:.9;transform:translateX(-2px)}
+  92%,95%{opacity:0;transform:translateX(0)}
+  96%{opacity:.6;transform:translateX(2px)}
+  97%,100%{opacity:0;transform:translateX(0)}}
+/* Desplazamiento RGB breve en el título gigante */
+:root[data-theme=bento]:not([data-modo-vivo]) .hero h1 .line,
+:root[data-theme=neon]:not([data-modo-vivo]) .hero h1 .line,
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) .hero h1 .line{
+  animation:neralu-rgb 7s steps(1,end) infinite}
+@keyframes neralu-rgb{
+  0%,88%,93%,100%{text-shadow:none}
+  89%{text-shadow:3px 0 #22d3ee99,-3px 0 #f0abfc99}
+  90%{text-shadow:-2px 0 #22d3ee80,2px 0 #f0abfc80}
+  91%{text-shadow:2px 0 #22d3ee66,-2px 0 #f0abfc66}
+  96%{text-shadow:-2px 0 #22d3ee59,2px 0 #f0abfc59}}
+@media(prefers-reduced-motion:reduce){
+  :root[data-theme=bento] body::before,:root[data-theme=neon] body::before,
+  :root[data-modo-vivo] body::before{animation:none;opacity:.45}
+  :root[data-theme=bento] body::after,:root[data-theme=neon] body::after,
+  :root[data-modo-vivo] body::after{animation:none;opacity:0}
+  .hero h1 .line{animation:none;text-shadow:none}}

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://naro-equals.github.io/portafolio-proyectos/sitemap.xml

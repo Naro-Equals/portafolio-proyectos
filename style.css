@@ -455,3 +455,14 @@ body.menu-lock{overflow:hidden}
 .marquee{transition:transform .3s ease;transform:rotate(-1.2deg) scale(1.02) skewX(calc((var(--mq-boost,1) - 1) * -1.1deg))}
 @media(max-width:640px){.sec-counter{right:10px;bottom:10px;padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){.words .word{opacity:1;transform:none;filter:none;transition:none}.sec-counter.tick b{animation:none}.marquee{transform:rotate(-1.2deg) scale(1.02)}}
+
+/* ===== Pulido integral: accesibilidad, móvil y rendimiento ===== */
+.skip-link{position:fixed;left:14px;top:-70px;z-index:200;padding:12px 18px;border-radius:999px;background:#fff;color:#070812;font-weight:800;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:14px}
+:focus-visible{outline:3px solid #22d3ee;outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:balance}
+img{max-width:100%;height:auto}
+::selection{background:#22d3ee;color:#070812}
+@media(pointer:coarse){button,.btn,.btn-download,a[class*='chip'],.pill{min-height:44px}}
+@media(max-width:640px){.themes button,.founder-card,.voices-stage,.voices-nav button,.sec-counter,.topbar,.liquid-card,.app-card{backdrop-filter:blur(10px) saturate(1.4)!important;-webkit-backdrop-filter:blur(10px) saturate(1.4)!important}body{overflow-x:clip}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

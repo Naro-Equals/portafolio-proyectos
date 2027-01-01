@@ -466,3 +466,16 @@ img{max-width:100%;height:auto}
 @media(pointer:coarse){button,.btn,.btn-download,a[class*='chip'],.pill{min-height:44px}}
 @media(max-width:640px){.themes button,.founder-card,.voices-stage,.voices-nav button,.sec-counter,.topbar,.liquid-card,.app-card{backdrop-filter:blur(10px) saturate(1.4)!important;-webkit-backdrop-filter:blur(10px) saturate(1.4)!important}body{overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Manual de instalación ===== */
+.manual{margin-top:90px}.manual h2{font-size:clamp(32px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:8px 0;text-transform:uppercase}
+.manual h2 em{font-style:italic;color:var(--accent)}
+.manual-intro{max-width:680px;color:var(--muted);line-height:1.65}
+.manual-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.manual-card{position:relative;border-radius:34px;padding:28px 26px;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--surface,#fff) 55%,transparent),transparent);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 28px 60px rgba(0,0,0,.32)}
+.manual-num{display:inline-block;font-weight:900;letter-spacing:.12em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;padding:5px 13px;font-size:13px}
+.manual-card h3{margin:16px 0 8px;font-size:1.25rem;line-height:1.2}
+.manual-card p{color:var(--muted);line-height:1.65;margin:0}
+.manual-card strong{color:var(--text)}
+.manual-note{margin:26px 0 0;padding:18px 24px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-weight:800;text-align:center}
+@media(max-width:640px){.manual-card{backdrop-filter:blur(10px) saturate(1.4);border-radius:28px}.manual-note{border-radius:28px}}

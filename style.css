@@ -399,3 +399,15 @@ body.menu-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.themes button{transition:none}}
 
 .btn-download.is-soon,.glass-btn.is-soon{opacity:.65;cursor:default;pointer-events:none}
+
+/* Fundador: tarjeta perfil, foto a sangre que se funde al cuerpo */
+.founder{margin-top:90px}.founder h2{font-size:clamp(32px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:8px 0;text-transform:uppercase}
+.founder-card{max-width:430px;margin:34px 0 0;border-radius:42px;overflow:hidden;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--surface,#fff) 55%,transparent),transparent);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.founder-photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 99%);mask-image:linear-gradient(180deg,#000 68%,transparent 99%)}
+.founder-body{padding:0 28px 30px;margin-top:-52px;position:relative}
+.founder-body h3{margin:0;font-size:1.9rem;display:flex;align-items:center;gap:9px}
+.founder-badge{flex:0 0 auto}
+.founder-role{color:var(--accent);font-weight:800;margin:6px 0 10px}
+.founder-body p{color:var(--muted);line-height:1.6}
+.founder-stats{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--text) 16%,transparent);font-size:12.5px;font-weight:800;color:var(--muted)}
+.founder-stats span::before{content:"◆ ";color:var(--accent);font-size:9px;vertical-align:2px}

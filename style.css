@@ -481,3 +481,34 @@ img{max-width:100%;height:auto}
 .manual-card strong{color:var(--text)}
 .manual-note{margin:26px 0 0;padding:18px 24px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-weight:800;text-align:center}
 @media(max-width:640px){.manual-card{backdrop-filter:blur(10px) saturate(1.4);border-radius:28px}.manual-note{border-radius:28px}}
+
+/* ===== Orden editorial y aire (2026-12-31): embudo claro, sin amontonar ===== */
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 14px;position:relative;z-index:3}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:900;font-size:1rem;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-3px)}
+.cta-main{background:var(--accent);color:#0b0b14;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 45%,transparent)}
+.cta-ghost{border:2px solid color-mix(in srgb,var(--text) 45%,transparent);color:var(--text);background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(10px)}
+.hero-trust{margin:0 0 8px;font-size:.92rem;font-weight:700;letter-spacing:.04em;opacity:.85;position:relative;z-index:3}
+.hero .scene{margin-top:26px}
+/* respiración uniforme entre secciones */
+.apps,.gallery-scroll,.listing,.voices,.manual,.founder{margin-top:clamp(104px,15vw,168px)}
+.liquid{margin-top:clamp(104px,15vw,168px)}
+.listing{margin-bottom:0}
+.apps-grid{gap:30px;margin-top:44px}
+.apps-grid article:nth-child(3n+2){translate:none}
+.g-grid{gap:34px}
+.manual-steps{gap:26px}
+.l-desc{display:block;font-size:.95rem;opacity:.78;max-width:52ch;margin-top:4px;font-weight:500}
+.svg-strip{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:40px 0 0;font-weight:800;font-size:.92rem}
+.svg-strip a{display:inline-flex;padding:6px;border-radius:14px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);transition:transform .2s ease}
+.svg-strip a:hover{transform:translateY(-3px)}
+.footer-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:34px 0 8px}
+.footer-social{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:center;margin:18px 0 6px;font-weight:800}
+.footer-social a{color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+@media(max-width:640px){
+  .hero-ctas .cta{flex:1 1 100%;justify-content:center}
+  .apps-grid{gap:22px}
+  .g-grid{gap:20px}
+  .l-desc{font-size:.88rem}
+  .footer-ctas .cta{flex:1 1 100%;justify-content:center}
+}

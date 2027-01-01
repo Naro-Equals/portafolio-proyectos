@@ -1,4 +1,4 @@
-document.documentElement.dataset.theme=(localStorage.temaEleccionNeralu&&localStorage.temaEleccionNeralu!=='vivo')?localStorage.temaEleccionNeralu:(localStorage.temaMundoNeralu||'neon');
+try{document.documentElement.dataset.theme=(localStorage.temaEleccionNeralu&&localStorage.temaEleccionNeralu!=='vivo')?localStorage.temaEleccionNeralu:(localStorage.temaMundoNeralu||'neon');}catch(e){document.documentElement.dataset.theme='neon';}
 
 /* Descargas automáticas Mundo Neralu: lee las releases públicas oficiales y
    rellena cada tarjeta; una app nueva que publique APK aparece sola. */
@@ -401,7 +401,7 @@ function frame(){
       preview.style.translate=px+'px '+py+'px';
     }
   }
-  if(Math.abs(y-smooth)>.4||Math.abs(vel)>.05||(preview&&preview.classList.contains('on')))
+  if(Math.abs(y-smooth)>.4||Math.abs(vel)>.05||(preview&&preview.classList.contains('on')&&(Math.abs(mx+36-px)>.6||Math.abs(my-150-py)>.6)))
     raf=requestAnimationFrame(frame);
 }
 function queue(){if(!raf)raf=requestAnimationFrame(frame);}
@@ -452,8 +452,67 @@ stage.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft'){show(cur-1);play();}
 });
 ['pointerenter','focusin'].forEach(function(ev){stage.addEventListener(ev,function(){paused=true;stop();show(cur);});});
-['pointerleave','focusout'].forEach(function(ev){stage.addEventListener(ev,function(){paused=false;play();});});
+stage.addEventListener('pointerleave',function(){paused=false;play();});
+stage.addEventListener('focusout',function(e){if(!stage.contains(e.relatedTarget)){paused=false;play();}});
 document.addEventListener('visibilitychange',play);
 new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;play();});},{threshold:.25}).observe(stage);
 show(0);
+})();
+
+/* ===== Inspiraciones nuevas: palabras, contador, magnéticos, marquee vivo ===== */
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* 1. Titulares que se revelan palabra por palabra */
+if(!reduce&&'IntersectionObserver' in window){
+  var wio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('words-in');wio.unobserve(e.target);}});},{threshold:.35});
+  document.querySelectorAll('h2').forEach(function(h){
+    if(h.closest('.project')||h.textContent.trim().length<4)return;
+    var idx=0;
+    Array.prototype.slice.call(h.childNodes).forEach(function(node){
+      if(node.nodeType!==3||!node.textContent.trim())return;
+      var frag=document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function(part){
+        if(!part.trim()){frag.appendChild(document.createTextNode(part));return;}
+        var w=document.createElement('span');w.className='word';
+        w.style.setProperty('--wi',idx++);w.textContent=part;frag.appendChild(w);
+      });
+      h.replaceChild(frag,node);
+    });
+    if(idx>1){h.classList.add('words');wio.observe(h);}
+  });
+}
+/* 2. Contador de secciones de cristal */
+var secs=Array.prototype.slice.call(document.querySelectorAll('main section,body>section'));
+if(secs.length>1){
+  var pill=document.createElement('div');pill.className='sec-counter';pill.setAttribute('aria-hidden','true');
+  var num=document.createElement('b');num.textContent='01';
+  var tot=document.createElement('span');tot.textContent='/ '+(secs.length<10?'0':'')+secs.length;
+  pill.append(num,tot);document.body.appendChild(pill);
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var i=secs.indexOf(e.target)+1;num.textContent=(i<10?'0':'')+i;
+      pill.classList.remove('tick');void pill.offsetWidth;pill.classList.add('tick');}});},
+    {rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(function(s){sio.observe(s);});
+}
+/* 3. Botones magnéticos */
+if(fine&&!reduce)document.querySelectorAll('.btn-download,.btn,.wa-float').forEach(function(b){
+  b.addEventListener('pointermove',function(e){
+    var r=b.getBoundingClientRect();
+    b.style.translate=((e.clientX-r.left-r.width/2)*.18)+'px '+((e.clientY-r.top-r.height/2)*.28)+'px';
+  });
+  b.addEventListener('pointerleave',function(){b.style.translate='';});
+});
+/* 4. Marquesina reactiva a la velocidad del scroll */
+var mq=document.querySelector('.marquee');
+if(mq&&!reduce){
+  var lastY=scrollY,base=null;
+  addEventListener('scroll',function(){
+    var v=Math.min(Math.abs(scrollY-lastY),90);lastY=scrollY;
+    mq.style.setProperty('--mq-boost',String(1+v/14));
+    clearTimeout(base);base=setTimeout(function(){mq.style.setProperty('--mq-boost','1');},240);
+  },{passive:true});
+}
 })();

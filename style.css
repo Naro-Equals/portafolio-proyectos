@@ -58,7 +58,7 @@ body{overflow-x:hidden;position:relative}
  radial-gradient(46% 42% at 55% 88%,#06b6d444,transparent 70%);
  animation:mesh 22s ease-in-out infinite alternate;will-change:transform}
 @keyframes mesh{to{transform:translate3d(3%,2%,0) scale(1.08) rotate(2deg)}}
-body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
 .hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;max-width:none;perspective:1200px}
 .hero h1{font-size:clamp(64px,15vw,210px);margin:0;transform-style:preserve-3d}

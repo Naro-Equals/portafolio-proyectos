@@ -410,3 +410,50 @@ window.addEventListener('resize',queue);
 if(fine)document.addEventListener('pointermove',queue,{passive:true});
 queue();
 })();
+
+/* «Lo que dicen»: rotación editorial de frases de cada app */
+(function(){
+'use strict';
+var stage=document.getElementById('voices-stage');if(!stage)return;
+var voices=[].slice.call(stage.querySelectorAll('.voice'));
+var indexBtns=[].slice.call(document.querySelectorAll('[data-voice]'));
+var count=document.getElementById('voices-count'),bar=document.getElementById('voices-progress');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DUR=5200,cur=0,timer=null,visible=false,paused=false;
+function pad(n){return (n<10?'0':'')+n;}
+function show(i){
+  cur=(i+voices.length)%voices.length;
+  voices.forEach(function(v,j){
+    v.classList.toggle('is-active',j===cur);
+    if(j===cur)v.removeAttribute('aria-hidden');else v.setAttribute('aria-hidden','true');
+  });
+  indexBtns.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===cur));});
+  stage.style.setProperty('--vh',voices[cur].getAttribute('data-hue')||190);
+  count.textContent=pad(cur+1)+' / '+pad(voices.length);
+  bar.style.transition='none';bar.style.transform='scaleX(0)';
+  if(!reduce&&visible&&!paused){
+    void bar.offsetWidth;
+    bar.style.transition='transform '+DUR+'ms linear';
+    bar.style.transform='scaleX(1)';
+  }
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function play(){
+  stop();
+  if(reduce||!visible||paused||document.hidden)return;
+  timer=setInterval(function(){show(cur+1);},DUR);
+  show(cur);
+}
+document.getElementById('voice-prev').addEventListener('click',function(){show(cur-1);play();});
+document.getElementById('voice-next').addEventListener('click',function(){show(cur+1);play();});
+indexBtns.forEach(function(b){b.addEventListener('click',function(){show(Number(b.getAttribute('data-voice')));play();});});
+stage.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'){show(cur+1);play();}
+  if(e.key==='ArrowLeft'){show(cur-1);play();}
+});
+['pointerenter','focusin'].forEach(function(ev){stage.addEventListener(ev,function(){paused=true;stop();show(cur);});});
+['pointerleave','focusout'].forEach(function(ev){stage.addEventListener(ev,function(){paused=false;play();});});
+document.addEventListener('visibilitychange',play);
+new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;play();});},{threshold:.25}).observe(stage);
+show(0);
+})();

@@ -75,9 +75,9 @@ body:has(.neralu-bar) a{color:var(--accent,#38bdf8)}
 :root[data-theme=neon]:not([data-modo-vivo]) .hero h1 .line,
 :root[data-modo-vivo]:not([data-modo-vivo=editorial]) .hero h1 .line{
   animation:neralu-glitch-letras 7s steps(1,end) infinite,neralu-constelacion 3.6s ease-in-out infinite alternate}
-:root[data-theme=bento]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2),
-:root[data-theme=neon]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2),
-:root[data-modo-vivo]:not([data-modo-vivo=editorial]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2){
+:root[data-theme=bento]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2),
+:root[data-theme=neon]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2),
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2){
   animation:neralu-glitch-titulos 7s steps(1,end) infinite,neralu-constelacion 4.2s ease-in-out infinite alternate}
 @keyframes neralu-glitch-letras{
   0%,88%,93%,100%{text-shadow:none;transform:translateZ(60px)}
@@ -98,9 +98,9 @@ body:has(.neralu-bar) a{color:var(--accent,#38bdf8)}
 :root[data-theme=bento]:not([data-modo-vivo]) .hero h1 .line,
 :root[data-theme=neon]:not([data-modo-vivo]) .hero h1 .line,
 :root[data-modo-vivo]:not([data-modo-vivo=editorial]) .hero h1 .line,
-:root[data-theme=bento]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2),
-:root[data-theme=neon]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2),
-:root[data-modo-vivo]:not([data-modo-vivo=editorial]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2){
+:root[data-theme=bento]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2),
+:root[data-theme=neon]:not([data-modo-vivo]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2),
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) :is(.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2){
   background-image:
     radial-gradient(circle,#fff 0 1.6px,transparent 2.6px),
     radial-gradient(circle,color-mix(in srgb,var(--accent) 80%,#fff) 0 1.3px,transparent 2.2px),
@@ -125,5 +125,5 @@ body:has(.neralu-bar) a{color:var(--accent,#38bdf8)}
 @media(prefers-reduced-motion:reduce){
   :root[data-theme=bento] body::before,:root[data-theme=neon] body::before,
   :root[data-modo-vivo] body::before{animation:none;opacity:.4}
-  .hero h1 .line,.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2{
+  .hero h1 .line,.liquid-head h2,.gallery-scroll h2,.listing h2,.apps h2,.voices h2{
     animation:none;text-shadow:none}}

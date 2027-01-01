@@ -176,3 +176,7 @@ html.neralu-glitch-cambio body,html.neralu-glitch-cambio article,html.neralu-gli
 :root[data-theme=bento] :is(h1,h2,h3),:root[data-theme=neon] :is(h1,h2,h3){
   animation:neralu-glitch-titulos 7s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){h1,h2,h3{animation:none!important;text-shadow:none!important}}
+@media(max-width:820px){
+  h1,h2,h3{animation-duration:12s!important}
+  :root[data-modo-vivo] body::before{animation:none!important;opacity:.35}
+}

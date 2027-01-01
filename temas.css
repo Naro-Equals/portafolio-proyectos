@@ -170,3 +170,9 @@ html.neralu-glitch-cambio body,html.neralu-glitch-cambio article,html.neralu-gli
   html.neralu-glitch-cambio .neralu-glitch-franjas::before,
   html.neralu-glitch-cambio .neralu-glitch-franjas::after{animation:none}
   .neralu-glitch-franjas{display:none}}
+
+/* Glitch en TODAS las letras de títulos (solo letras) */
+:root[data-modo-vivo]:not([data-modo-vivo=editorial]) :is(h1,h2,h3),
+:root[data-theme=bento] :is(h1,h2,h3),:root[data-theme=neon] :is(h1,h2,h3){
+  animation:neralu-glitch-titulos 7s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){h1,h2,h3{animation:none!important;text-shadow:none!important}}

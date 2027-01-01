@@ -1,5 +1,5 @@
 /* Motor generativo de temas Mundo Neralu — automático, sin selector visible.
-   Cada visita/refresco nace con una combinación nueva y cambia solo cada 18 s.
+   El tema persiste entre refrescos y rota solo cada 45 s con la página abierta.
    360 tonos × 6 armonías × 5 modos × 6 radios × 5 tipografías × 4 densidades
    × 8 ángulos × 4 brillos = 41,472,000 combinaciones base. */
 (function(){
@@ -15,11 +15,7 @@ var RADIOS=[0,6,12,18,24,32];
 var FUENTES=["Inter,system-ui,Arial,sans-serif","Georgia,'Times New Roman',serif","'Trebuchet MS',system-ui,sans-serif","Verdana,system-ui,sans-serif","'Courier New',monospace"];
 var DENSIDAD=[0.85,1,1.12,1.25];
 /* Limpiar cualquier tema clásico guardado: siempre arranca vivo. */
-try{
-  localStorage.removeItem('temaEleccionNeralu');
-  localStorage.removeItem('temaMundoNeralu');
-  localStorage.removeItem('temaVivoNeralu');
-}catch(e){}
+var CLAVE='temaVivoNeraluPersistente',INTERVALO=45000;
 delete root.dataset.theme;
 function hsl(h,s,l){return 'hsl('+((h%360+360)%360)+' '+s+'% '+l+'%)';}
 function generar(){
@@ -45,6 +41,15 @@ function generar(){
   }
   Object.keys(v).forEach(function(k){root.style.setProperty(k,v[k]);});
   root.dataset.modoVivo=modo;
+  try{localStorage.setItem(CLAVE,JSON.stringify({v:v,modo:modo,t:Date.now()}));}catch(e){}
+}
+function restaurar(){
+  try{var d=JSON.parse(localStorage.getItem(CLAVE)||'null');
+    if(d&&d.v&&Date.now()-d.t<INTERVALO){
+      Object.keys(d.v).forEach(function(k){root.style.setProperty(k,d.v[k]);});
+      root.dataset.modoVivo=d.modo;return true;
+    }}catch(e){}
+  return false;
 }
 /* Página de proyecto: solo barra de regreso, sin selector de temas. */
 if(document.querySelector('script[src="../temas.js"]')){
@@ -129,7 +134,7 @@ function cambiarConGlitch(){
   requestAnimationFrame(cuadro);
   setTimeout(generar,200);
 }
-generar(); /* cada refresco, un tema nuevo (sin glitch al cargar) */
-if(!reduced)setInterval(cambiarConGlitch,18000);
+if(!restaurar())generar(); /* refrescar NO cambia el tema: persiste 45 s */
+if(!reduced)setInterval(cambiarConGlitch,INTERVALO);
 window.MundoNeraluTemas={generar:generar,cambiarConGlitch:cambiarConGlitch};
 })();
